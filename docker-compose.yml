@@ -1,0 +1,28 @@
+services:
+  linux:
+    build: ./
+    ports:
+      - "8000:8000" # Laravel開発サーバー用
+    volumes:
+      - ./workdir:/workdir
+      - homebrew_data:/home/linuxbrew/.linuxbrew # Homebrewを永続化
+      - user_home:/home/brew # ユーザーホームを永続化
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    tty: true
+    stdin_open: true
+    environment:
+      - DISPLAY=host.docker.internal:0.0
+
+  db:
+    image: mysql:8.3
+    volumes:
+      - ./workdir/laravel_app/mysql_data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: dev
+    ports:
+      - 3306:3306
+
+volumes:
+  homebrew_data:
+  user_home:
